@@ -1,0 +1,1279 @@
+========== Query 1 ==========
+
+--- Plan Switch 1: 1992-01-05 -> 1992-01-06 ---
+Plan structure at 1992-01-05:
+{
+    "Node Type": "Aggregate",
+    "Strategy": "Plain",
+    "Plans": [
+        {
+            "Node Type": "Bitmap Heap Scan",
+            "Relation Name": "lineitem",
+            "Plans": [
+                {
+                    "Node Type": "Bitmap Index Scan",
+                    "Index Name": "idx_lineitem_shipdate"
+                }
+            ]
+        }
+    ]
+}
+
+Plan structure at 1992-01-06:
+{
+    "Node Type": "Aggregate",
+    "Strategy": "Plain",
+    "Plans": [
+        {
+            "Node Type": "Gather",
+            "Plans": [
+                {
+                    "Node Type": "Aggregate",
+                    "Strategy": "Plain",
+                    "Plans": [
+                        {
+                            "Node Type": "Bitmap Heap Scan",
+                            "Relation Name": "lineitem",
+                            "Plans": [
+                                {
+                                    "Node Type": "Bitmap Index Scan",
+                                    "Index Name": "idx_lineitem_shipdate"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
+
+--------------------------------------------------
+
+--- Plan Switch 2: 1992-03-27 -> 1992-03-28 ---
+Plan structure at 1992-03-27:
+{
+    "Node Type": "Aggregate",
+    "Strategy": "Plain",
+    "Plans": [
+        {
+            "Node Type": "Gather",
+            "Plans": [
+                {
+                    "Node Type": "Aggregate",
+                    "Strategy": "Plain",
+                    "Plans": [
+                        {
+                            "Node Type": "Bitmap Heap Scan",
+                            "Relation Name": "lineitem",
+                            "Plans": [
+                                {
+                                    "Node Type": "Bitmap Index Scan",
+                                    "Index Name": "idx_lineitem_shipdate"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
+
+Plan structure at 1992-03-28:
+{
+    "Node Type": "Aggregate",
+    "Strategy": "Plain",
+    "Plans": [
+        {
+            "Node Type": "Gather",
+            "Plans": [
+                {
+                    "Node Type": "Aggregate",
+                    "Strategy": "Plain",
+                    "Plans": [
+                        {
+                            "Node Type": "Index Scan",
+                            "Relation Name": "lineitem",
+                            "Index Name": "idx_lineitem_shipdate"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
+
+--------------------------------------------------
+
+--- Plan Switch 3: 1993-01-23 -> 1993-01-24 ---
+Plan structure at 1993-01-23:
+{
+    "Node Type": "Aggregate",
+    "Strategy": "Plain",
+    "Plans": [
+        {
+            "Node Type": "Gather",
+            "Plans": [
+                {
+                    "Node Type": "Aggregate",
+                    "Strategy": "Plain",
+                    "Plans": [
+                        {
+                            "Node Type": "Index Scan",
+                            "Relation Name": "lineitem",
+                            "Index Name": "idx_lineitem_shipdate"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
+
+Plan structure at 1993-01-24:
+{
+    "Node Type": "Aggregate",
+    "Strategy": "Plain",
+    "Plans": [
+        {
+            "Node Type": "Gather",
+            "Plans": [
+                {
+                    "Node Type": "Aggregate",
+                    "Strategy": "Plain",
+                    "Plans": [
+                        {
+                            "Node Type": "Seq Scan",
+                            "Relation Name": "lineitem"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
+
+--------------------------------------------------
+
+========== Query 2 ==========
+
+--- Plan Switch 1: 1992-01-01 -> 1992-01-02 ---
+Plan structure at 1992-01-01:
+{
+    "Node Type": "Aggregate",
+    "Strategy": "Sorted",
+    "Group Key": [
+        "orders.o_orderpriority"
+    ],
+    "Plans": [
+        {
+            "Node Type": "Sort",
+            "Sort Key": [
+                "orders.o_orderpriority"
+            ],
+            "Plans": [
+                {
+                    "Node Type": "Nested Loop",
+                    "Join Type": "Semi",
+                    "Plans": [
+                        {
+                            "Node Type": "Index Scan",
+                            "Relation Name": "orders",
+                            "Index Name": "idx_orders_orderdate"
+                        },
+                        {
+                            "Node Type": "Index Scan",
+                            "Relation Name": "lineitem",
+                            "Index Name": "lineitem_pkey"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
+
+Plan structure at 1992-01-02:
+{
+    "Node Type": "Aggregate",
+    "Strategy": "Sorted",
+    "Group Key": [
+        "orders.o_orderpriority"
+    ],
+    "Plans": [
+        {
+            "Node Type": "Gather Merge",
+            "Plans": [
+                {
+                    "Node Type": "Aggregate",
+                    "Strategy": "Sorted",
+                    "Group Key": [
+                        "orders.o_orderpriority"
+                    ],
+                    "Plans": [
+                        {
+                            "Node Type": "Sort",
+                            "Sort Key": [
+                                "orders.o_orderpriority"
+                            ],
+                            "Plans": [
+                                {
+                                    "Node Type": "Nested Loop",
+                                    "Join Type": "Semi",
+                                    "Plans": [
+                                        {
+                                            "Node Type": "Bitmap Heap Scan",
+                                            "Relation Name": "orders",
+                                            "Plans": [
+                                                {
+                                                    "Node Type": "Bitmap Index Scan",
+                                                    "Index Name": "idx_orders_orderdate"
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "Node Type": "Index Scan",
+                                            "Relation Name": "lineitem",
+                                            "Index Name": "lineitem_pkey"
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
+
+--------------------------------------------------
+
+--- Plan Switch 2: 1993-08-30 -> 1993-08-31 ---
+Plan structure at 1993-08-30:
+{
+    "Node Type": "Aggregate",
+    "Strategy": "Sorted",
+    "Group Key": [
+        "orders.o_orderpriority"
+    ],
+    "Plans": [
+        {
+            "Node Type": "Gather Merge",
+            "Plans": [
+                {
+                    "Node Type": "Aggregate",
+                    "Strategy": "Sorted",
+                    "Group Key": [
+                        "orders.o_orderpriority"
+                    ],
+                    "Plans": [
+                        {
+                            "Node Type": "Sort",
+                            "Sort Key": [
+                                "orders.o_orderpriority"
+                            ],
+                            "Plans": [
+                                {
+                                    "Node Type": "Nested Loop",
+                                    "Join Type": "Semi",
+                                    "Plans": [
+                                        {
+                                            "Node Type": "Bitmap Heap Scan",
+                                            "Relation Name": "orders",
+                                            "Plans": [
+                                                {
+                                                    "Node Type": "Bitmap Index Scan",
+                                                    "Index Name": "idx_orders_orderdate"
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "Node Type": "Index Scan",
+                                            "Relation Name": "lineitem",
+                                            "Index Name": "lineitem_pkey"
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
+
+Plan structure at 1993-08-31:
+{
+    "Node Type": "Aggregate",
+    "Strategy": "Sorted",
+    "Group Key": [
+        "orders.o_orderpriority"
+    ],
+    "Plans": [
+        {
+            "Node Type": "Gather Merge",
+            "Plans": [
+                {
+                    "Node Type": "Aggregate",
+                    "Strategy": "Sorted",
+                    "Group Key": [
+                        "orders.o_orderpriority"
+                    ],
+                    "Plans": [
+                        {
+                            "Node Type": "Sort",
+                            "Sort Key": [
+                                "orders.o_orderpriority"
+                            ],
+                            "Plans": [
+                                {
+                                    "Node Type": "Nested Loop",
+                                    "Join Type": "Semi",
+                                    "Plans": [
+                                        {
+                                            "Node Type": "Seq Scan",
+                                            "Relation Name": "orders"
+                                        },
+                                        {
+                                            "Node Type": "Index Scan",
+                                            "Relation Name": "lineitem",
+                                            "Index Name": "lineitem_pkey"
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
+
+--------------------------------------------------
+
+--- Plan Switch 3: 1995-08-23 -> 1995-08-24 ---
+Plan structure at 1995-08-23:
+{
+    "Node Type": "Aggregate",
+    "Strategy": "Sorted",
+    "Group Key": [
+        "orders.o_orderpriority"
+    ],
+    "Plans": [
+        {
+            "Node Type": "Gather Merge",
+            "Plans": [
+                {
+                    "Node Type": "Aggregate",
+                    "Strategy": "Sorted",
+                    "Group Key": [
+                        "orders.o_orderpriority"
+                    ],
+                    "Plans": [
+                        {
+                            "Node Type": "Sort",
+                            "Sort Key": [
+                                "orders.o_orderpriority"
+                            ],
+                            "Plans": [
+                                {
+                                    "Node Type": "Nested Loop",
+                                    "Join Type": "Semi",
+                                    "Plans": [
+                                        {
+                                            "Node Type": "Seq Scan",
+                                            "Relation Name": "orders"
+                                        },
+                                        {
+                                            "Node Type": "Index Scan",
+                                            "Relation Name": "lineitem",
+                                            "Index Name": "lineitem_pkey"
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
+
+Plan structure at 1995-08-24:
+{
+    "Node Type": "Aggregate",
+    "Strategy": "Sorted",
+    "Group Key": [
+        "orders.o_orderpriority"
+    ],
+    "Plans": [
+        {
+            "Node Type": "Gather Merge",
+            "Plans": [
+                {
+                    "Node Type": "Aggregate",
+                    "Strategy": "Sorted",
+                    "Group Key": [
+                        "orders.o_orderpriority"
+                    ],
+                    "Plans": [
+                        {
+                            "Node Type": "Sort",
+                            "Sort Key": [
+                                "orders.o_orderpriority"
+                            ],
+                            "Plans": [
+                                {
+                                    "Node Type": "Hash Join",
+                                    "Join Type": "Semi",
+                                    "Plans": [
+                                        {
+                                            "Node Type": "Seq Scan",
+                                            "Relation Name": "orders"
+                                        },
+                                        {
+                                            "Node Type": "Hash",
+                                            "Plans": [
+                                                {
+                                                    "Node Type": "Seq Scan",
+                                                    "Relation Name": "lineitem"
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
+
+--------------------------------------------------
+
+========== Query 3 ==========
+
+--- Plan Switch 1: 1992-01-01 -> 1992-01-02 ---
+Plan structure at 1992-01-01:
+{
+    "Node Type": "Nested Loop",
+    "Join Type": "Inner",
+    "Plans": [
+        {
+            "Node Type": "Nested Loop",
+            "Join Type": "Inner",
+            "Plans": [
+                {
+                    "Node Type": "Index Scan",
+                    "Relation Name": "orders",
+                    "Index Name": "idx_orders_orderdate"
+                },
+                {
+                    "Node Type": "Index Scan",
+                    "Relation Name": "customer",
+                    "Index Name": "customer_pkey"
+                }
+            ]
+        },
+        {
+            "Node Type": "Index Scan",
+            "Relation Name": "lineitem",
+            "Index Name": "lineitem_pkey"
+        }
+    ]
+}
+
+Plan structure at 1992-01-02:
+{
+    "Node Type": "Gather",
+    "Plans": [
+        {
+            "Node Type": "Nested Loop",
+            "Join Type": "Inner",
+            "Plans": [
+                {
+                    "Node Type": "Nested Loop",
+                    "Join Type": "Inner",
+                    "Plans": [
+                        {
+                            "Node Type": "Bitmap Heap Scan",
+                            "Relation Name": "orders",
+                            "Plans": [
+                                {
+                                    "Node Type": "Bitmap Index Scan",
+                                    "Index Name": "idx_orders_orderdate"
+                                }
+                            ]
+                        },
+                        {
+                            "Node Type": "Index Scan",
+                            "Relation Name": "customer",
+                            "Index Name": "customer_pkey"
+                        }
+                    ]
+                },
+                {
+                    "Node Type": "Index Scan",
+                    "Relation Name": "lineitem",
+                    "Index Name": "lineitem_pkey"
+                }
+            ]
+        }
+    ]
+}
+
+--------------------------------------------------
+
+--- Plan Switch 2: 1992-02-14 -> 1992-02-15 ---
+Plan structure at 1992-02-14:
+{
+    "Node Type": "Gather",
+    "Plans": [
+        {
+            "Node Type": "Nested Loop",
+            "Join Type": "Inner",
+            "Plans": [
+                {
+                    "Node Type": "Nested Loop",
+                    "Join Type": "Inner",
+                    "Plans": [
+                        {
+                            "Node Type": "Bitmap Heap Scan",
+                            "Relation Name": "orders",
+                            "Plans": [
+                                {
+                                    "Node Type": "Bitmap Index Scan",
+                                    "Index Name": "idx_orders_orderdate"
+                                }
+                            ]
+                        },
+                        {
+                            "Node Type": "Index Scan",
+                            "Relation Name": "customer",
+                            "Index Name": "customer_pkey"
+                        }
+                    ]
+                },
+                {
+                    "Node Type": "Index Scan",
+                    "Relation Name": "lineitem",
+                    "Index Name": "lineitem_pkey"
+                }
+            ]
+        }
+    ]
+}
+
+Plan structure at 1992-02-15:
+{
+    "Node Type": "Gather",
+    "Plans": [
+        {
+            "Node Type": "Nested Loop",
+            "Join Type": "Inner",
+            "Plans": [
+                {
+                    "Node Type": "Hash Join",
+                    "Join Type": "Inner",
+                    "Plans": [
+                        {
+                            "Node Type": "Bitmap Heap Scan",
+                            "Relation Name": "orders",
+                            "Plans": [
+                                {
+                                    "Node Type": "Bitmap Index Scan",
+                                    "Index Name": "idx_orders_orderdate"
+                                }
+                            ]
+                        },
+                        {
+                            "Node Type": "Hash",
+                            "Plans": [
+                                {
+                                    "Node Type": "Seq Scan",
+                                    "Relation Name": "customer"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "Node Type": "Index Scan",
+                    "Relation Name": "lineitem",
+                    "Index Name": "lineitem_pkey"
+                }
+            ]
+        }
+    ]
+}
+
+--------------------------------------------------
+
+--- Plan Switch 3: 1993-10-02 -> 1993-10-03 ---
+Plan structure at 1993-10-02:
+{
+    "Node Type": "Gather",
+    "Plans": [
+        {
+            "Node Type": "Nested Loop",
+            "Join Type": "Inner",
+            "Plans": [
+                {
+                    "Node Type": "Hash Join",
+                    "Join Type": "Inner",
+                    "Plans": [
+                        {
+                            "Node Type": "Bitmap Heap Scan",
+                            "Relation Name": "orders",
+                            "Plans": [
+                                {
+                                    "Node Type": "Bitmap Index Scan",
+                                    "Index Name": "idx_orders_orderdate"
+                                }
+                            ]
+                        },
+                        {
+                            "Node Type": "Hash",
+                            "Plans": [
+                                {
+                                    "Node Type": "Seq Scan",
+                                    "Relation Name": "customer"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "Node Type": "Index Scan",
+                    "Relation Name": "lineitem",
+                    "Index Name": "lineitem_pkey"
+                }
+            ]
+        }
+    ]
+}
+
+Plan structure at 1993-10-03:
+{
+    "Node Type": "Gather",
+    "Plans": [
+        {
+            "Node Type": "Nested Loop",
+            "Join Type": "Inner",
+            "Plans": [
+                {
+                    "Node Type": "Hash Join",
+                    "Join Type": "Inner",
+                    "Plans": [
+                        {
+                            "Node Type": "Seq Scan",
+                            "Relation Name": "orders"
+                        },
+                        {
+                            "Node Type": "Hash",
+                            "Plans": [
+                                {
+                                    "Node Type": "Seq Scan",
+                                    "Relation Name": "customer"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "Node Type": "Index Scan",
+                    "Relation Name": "lineitem",
+                    "Index Name": "lineitem_pkey"
+                }
+            ]
+        }
+    ]
+}
+
+--------------------------------------------------
+
+--- Plan Switch 4: 1994-06-14 -> 1994-06-15 ---
+Plan structure at 1994-06-14:
+{
+    "Node Type": "Gather",
+    "Plans": [
+        {
+            "Node Type": "Nested Loop",
+            "Join Type": "Inner",
+            "Plans": [
+                {
+                    "Node Type": "Hash Join",
+                    "Join Type": "Inner",
+                    "Plans": [
+                        {
+                            "Node Type": "Seq Scan",
+                            "Relation Name": "orders"
+                        },
+                        {
+                            "Node Type": "Hash",
+                            "Plans": [
+                                {
+                                    "Node Type": "Seq Scan",
+                                    "Relation Name": "customer"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "Node Type": "Index Scan",
+                    "Relation Name": "lineitem",
+                    "Index Name": "lineitem_pkey"
+                }
+            ]
+        }
+    ]
+}
+
+Plan structure at 1994-06-15:
+{
+    "Node Type": "Gather",
+    "Plans": [
+        {
+            "Node Type": "Hash Join",
+            "Join Type": "Inner",
+            "Plans": [
+                {
+                    "Node Type": "Seq Scan",
+                    "Relation Name": "lineitem"
+                },
+                {
+                    "Node Type": "Hash",
+                    "Plans": [
+                        {
+                            "Node Type": "Hash Join",
+                            "Join Type": "Inner",
+                            "Plans": [
+                                {
+                                    "Node Type": "Seq Scan",
+                                    "Relation Name": "orders"
+                                },
+                                {
+                                    "Node Type": "Hash",
+                                    "Plans": [
+                                        {
+                                            "Node Type": "Seq Scan",
+                                            "Relation Name": "customer"
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
+
+--------------------------------------------------
+
+--- Plan Switch 5: 1996-11-10 -> 1996-11-11 ---
+Plan structure at 1996-11-10:
+{
+    "Node Type": "Gather",
+    "Plans": [
+        {
+            "Node Type": "Hash Join",
+            "Join Type": "Inner",
+            "Plans": [
+                {
+                    "Node Type": "Seq Scan",
+                    "Relation Name": "lineitem"
+                },
+                {
+                    "Node Type": "Hash",
+                    "Plans": [
+                        {
+                            "Node Type": "Hash Join",
+                            "Join Type": "Inner",
+                            "Plans": [
+                                {
+                                    "Node Type": "Seq Scan",
+                                    "Relation Name": "orders"
+                                },
+                                {
+                                    "Node Type": "Hash",
+                                    "Plans": [
+                                        {
+                                            "Node Type": "Seq Scan",
+                                            "Relation Name": "customer"
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
+
+Plan structure at 1996-11-11:
+{
+    "Node Type": "Gather",
+    "Plans": [
+        {
+            "Node Type": "Hash Join",
+            "Join Type": "Inner",
+            "Plans": [
+                {
+                    "Node Type": "Nested Loop",
+                    "Join Type": "Inner",
+                    "Plans": [
+                        {
+                            "Node Type": "Seq Scan",
+                            "Relation Name": "lineitem"
+                        },
+                        {
+                            "Node Type": "Memoize",
+                            "Plans": [
+                                {
+                                    "Node Type": "Index Scan",
+                                    "Relation Name": "orders",
+                                    "Index Name": "orders_pkey"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "Node Type": "Hash",
+                    "Plans": [
+                        {
+                            "Node Type": "Seq Scan",
+                            "Relation Name": "customer"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
+
+--------------------------------------------------
+
+--- Plan Switch 6: 1997-11-12 -> 1997-11-13 ---
+Plan structure at 1997-11-12:
+{
+    "Node Type": "Gather",
+    "Plans": [
+        {
+            "Node Type": "Hash Join",
+            "Join Type": "Inner",
+            "Plans": [
+                {
+                    "Node Type": "Nested Loop",
+                    "Join Type": "Inner",
+                    "Plans": [
+                        {
+                            "Node Type": "Seq Scan",
+                            "Relation Name": "lineitem"
+                        },
+                        {
+                            "Node Type": "Memoize",
+                            "Plans": [
+                                {
+                                    "Node Type": "Index Scan",
+                                    "Relation Name": "orders",
+                                    "Index Name": "orders_pkey"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "Node Type": "Hash",
+                    "Plans": [
+                        {
+                            "Node Type": "Seq Scan",
+                            "Relation Name": "customer"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
+
+Plan structure at 1997-11-13:
+{
+    "Node Type": "Gather",
+    "Plans": [
+        {
+            "Node Type": "Hash Join",
+            "Join Type": "Inner",
+            "Plans": [
+                {
+                    "Node Type": "Nested Loop",
+                    "Join Type": "Inner",
+                    "Plans": [
+                        {
+                            "Node Type": "Index Scan",
+                            "Relation Name": "lineitem",
+                            "Index Name": "idx_lineitem_shipdate"
+                        },
+                        {
+                            "Node Type": "Memoize",
+                            "Plans": [
+                                {
+                                    "Node Type": "Index Scan",
+                                    "Relation Name": "orders",
+                                    "Index Name": "orders_pkey"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "Node Type": "Hash",
+                    "Plans": [
+                        {
+                            "Node Type": "Seq Scan",
+                            "Relation Name": "customer"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
+
+--------------------------------------------------
+
+--- Plan Switch 7: 1998-08-10 -> 1998-08-11 ---
+Plan structure at 1998-08-10:
+{
+    "Node Type": "Gather",
+    "Plans": [
+        {
+            "Node Type": "Hash Join",
+            "Join Type": "Inner",
+            "Plans": [
+                {
+                    "Node Type": "Nested Loop",
+                    "Join Type": "Inner",
+                    "Plans": [
+                        {
+                            "Node Type": "Index Scan",
+                            "Relation Name": "lineitem",
+                            "Index Name": "idx_lineitem_shipdate"
+                        },
+                        {
+                            "Node Type": "Memoize",
+                            "Plans": [
+                                {
+                                    "Node Type": "Index Scan",
+                                    "Relation Name": "orders",
+                                    "Index Name": "orders_pkey"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "Node Type": "Hash",
+                    "Plans": [
+                        {
+                            "Node Type": "Seq Scan",
+                            "Relation Name": "customer"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
+
+Plan structure at 1998-08-11:
+{
+    "Node Type": "Gather",
+    "Plans": [
+        {
+            "Node Type": "Hash Join",
+            "Join Type": "Inner",
+            "Plans": [
+                {
+                    "Node Type": "Nested Loop",
+                    "Join Type": "Inner",
+                    "Plans": [
+                        {
+                            "Node Type": "Index Scan",
+                            "Relation Name": "lineitem",
+                            "Index Name": "idx_lineitem_shipdate"
+                        },
+                        {
+                            "Node Type": "Index Scan",
+                            "Relation Name": "orders",
+                            "Index Name": "orders_pkey"
+                        }
+                    ]
+                },
+                {
+                    "Node Type": "Hash",
+                    "Plans": [
+                        {
+                            "Node Type": "Seq Scan",
+                            "Relation Name": "customer"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
+
+--------------------------------------------------
+
+--- Plan Switch 8: 1998-09-07 -> 1998-09-08 ---
+Plan structure at 1998-09-07:
+{
+    "Node Type": "Gather",
+    "Plans": [
+        {
+            "Node Type": "Hash Join",
+            "Join Type": "Inner",
+            "Plans": [
+                {
+                    "Node Type": "Nested Loop",
+                    "Join Type": "Inner",
+                    "Plans": [
+                        {
+                            "Node Type": "Index Scan",
+                            "Relation Name": "lineitem",
+                            "Index Name": "idx_lineitem_shipdate"
+                        },
+                        {
+                            "Node Type": "Index Scan",
+                            "Relation Name": "orders",
+                            "Index Name": "orders_pkey"
+                        }
+                    ]
+                },
+                {
+                    "Node Type": "Hash",
+                    "Plans": [
+                        {
+                            "Node Type": "Seq Scan",
+                            "Relation Name": "customer"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
+
+Plan structure at 1998-09-08:
+{
+    "Node Type": "Gather",
+    "Plans": [
+        {
+            "Node Type": "Hash Join",
+            "Join Type": "Inner",
+            "Plans": [
+                {
+                    "Node Type": "Nested Loop",
+                    "Join Type": "Inner",
+                    "Plans": [
+                        {
+                            "Node Type": "Bitmap Heap Scan",
+                            "Relation Name": "lineitem",
+                            "Plans": [
+                                {
+                                    "Node Type": "Bitmap Index Scan",
+                                    "Index Name": "idx_lineitem_shipdate"
+                                }
+                            ]
+                        },
+                        {
+                            "Node Type": "Index Scan",
+                            "Relation Name": "orders",
+                            "Index Name": "orders_pkey"
+                        }
+                    ]
+                },
+                {
+                    "Node Type": "Hash",
+                    "Plans": [
+                        {
+                            "Node Type": "Seq Scan",
+                            "Relation Name": "customer"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
+
+--------------------------------------------------
+
+--- Plan Switch 9: 1998-10-16 -> 1998-10-17 ---
+Plan structure at 1998-10-16:
+{
+    "Node Type": "Gather",
+    "Plans": [
+        {
+            "Node Type": "Hash Join",
+            "Join Type": "Inner",
+            "Plans": [
+                {
+                    "Node Type": "Nested Loop",
+                    "Join Type": "Inner",
+                    "Plans": [
+                        {
+                            "Node Type": "Bitmap Heap Scan",
+                            "Relation Name": "lineitem",
+                            "Plans": [
+                                {
+                                    "Node Type": "Bitmap Index Scan",
+                                    "Index Name": "idx_lineitem_shipdate"
+                                }
+                            ]
+                        },
+                        {
+                            "Node Type": "Index Scan",
+                            "Relation Name": "orders",
+                            "Index Name": "orders_pkey"
+                        }
+                    ]
+                },
+                {
+                    "Node Type": "Hash",
+                    "Plans": [
+                        {
+                            "Node Type": "Seq Scan",
+                            "Relation Name": "customer"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
+
+Plan structure at 1998-10-17:
+{
+    "Node Type": "Gather",
+    "Plans": [
+        {
+            "Node Type": "Nested Loop",
+            "Join Type": "Inner",
+            "Plans": [
+                {
+                    "Node Type": "Nested Loop",
+                    "Join Type": "Inner",
+                    "Plans": [
+                        {
+                            "Node Type": "Bitmap Heap Scan",
+                            "Relation Name": "lineitem",
+                            "Plans": [
+                                {
+                                    "Node Type": "Bitmap Index Scan",
+                                    "Index Name": "idx_lineitem_shipdate"
+                                }
+                            ]
+                        },
+                        {
+                            "Node Type": "Index Scan",
+                            "Relation Name": "orders",
+                            "Index Name": "orders_pkey"
+                        }
+                    ]
+                },
+                {
+                    "Node Type": "Index Scan",
+                    "Relation Name": "customer",
+                    "Index Name": "customer_pkey"
+                }
+            ]
+        }
+    ]
+}
+
+--------------------------------------------------
+
+--- Plan Switch 10: 1998-11-30 -> 1998-12-01 ---
+Plan structure at 1998-11-30:
+{
+    "Node Type": "Gather",
+    "Plans": [
+        {
+            "Node Type": "Nested Loop",
+            "Join Type": "Inner",
+            "Plans": [
+                {
+                    "Node Type": "Nested Loop",
+                    "Join Type": "Inner",
+                    "Plans": [
+                        {
+                            "Node Type": "Bitmap Heap Scan",
+                            "Relation Name": "lineitem",
+                            "Plans": [
+                                {
+                                    "Node Type": "Bitmap Index Scan",
+                                    "Index Name": "idx_lineitem_shipdate"
+                                }
+                            ]
+                        },
+                        {
+                            "Node Type": "Index Scan",
+                            "Relation Name": "orders",
+                            "Index Name": "orders_pkey"
+                        }
+                    ]
+                },
+                {
+                    "Node Type": "Index Scan",
+                    "Relation Name": "customer",
+                    "Index Name": "customer_pkey"
+                }
+            ]
+        }
+    ]
+}
+
+Plan structure at 1998-12-01:
+{
+    "Node Type": "Nested Loop",
+    "Join Type": "Inner",
+    "Plans": [
+        {
+            "Node Type": "Nested Loop",
+            "Join Type": "Inner",
+            "Plans": [
+                {
+                    "Node Type": "Index Scan",
+                    "Relation Name": "lineitem",
+                    "Index Name": "idx_lineitem_shipdate"
+                },
+                {
+                    "Node Type": "Index Scan",
+                    "Relation Name": "orders",
+                    "Index Name": "orders_pkey"
+                }
+            ]
+        },
+        {
+            "Node Type": "Index Scan",
+            "Relation Name": "customer",
+            "Index Name": "customer_pkey"
+        }
+    ]
+}
+
+--------------------------------------------------
